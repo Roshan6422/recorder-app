@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>VoiceLog - Silent Call Recorder</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Status Bar -->
+        <div class="status-bar" id="statusBar">
+            <span class="status-dot" id="statusDot"></span>
+            <span class="status-text" id="statusText">Ready to Record</span>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Timer Display -->
+            <div class="timer-section">
+                <div class="timer" id="timer">00:00</div>
+                <div class="timer-label" id="timerLabel">Tap the button to start recording</div>
+            </div>
+
+            <!-- Waveform Visualizer -->
+            <div class="visualizer-container" id="visualizerContainer">
+                <canvas id="waveCanvas" width="350" height="100"></canvas>
+            </div>
+
+            <!-- Record Button -->
+            <div class="record-section">
+                <button class="rec-btn" id="recBtn" onclick="toggleRecording()">
+                    <div class="rec-btn-inner" id="recBtnInner">
+                        <svg id="micIcon" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" y1="19" x2="12" y2="23"/>
+                            <line x1="8" y1="23" x2="16" y2="23"/>
+                        </svg>
+                        <svg id="stopIcon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="4" y="4" width="16" height="16" rx="2"/>
+                        </svg>
+                    </div>
+                </button>
+                <div class="rec-label" id="recLabel">TAP TO RECORD</div>
+            </div>
+        </div>
+
+        <!-- Recordings List -->
+        <div class="recordings-section">
+            <div class="recordings-header">
+                <h2>Recordings</h2>
+                <span class="recording-count" id="recordingCount">0</span>
+            </div>
+            <div class="recordings-list" id="recordingsList">
+                <div class="empty-state" id="emptyState">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                        <line x1="12" y1="19" x2="12" y2="23"/>
+                        <line x1="8" y1="23" x2="16" y2="23"/>
+                    </svg>
+                    <p>No recordings yet</p>
+                    <p class="empty-sub">Your recorded audio will appear here</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions Panel -->
+        <div class="instructions">
+            <div class="instruction-title">How to Record Calls Silently</div>
+            <div class="instruction-steps">
+                <div class="step">
+                    <span class="step-num">1</span>
+                    <span>Make or receive a phone call</span>
+                </div>
+                <div class="step">
+                    <span class="step-num">2</span>
+                    <span>Turn ON speakerphone</span>
+                </div>
+                <div class="step">
+                    <span class="step-num">3</span>
+                    <span>Open this page and tap Record</span>
+                </div>
+                <div class="step">
+                    <span class="step-num">4</span>
+                    <span>Tap Stop when done - audio saves automatically</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal-overlay hidden" id="errorModal">
+        <div class="modal">
+            <div class="modal-icon">&#9888;</div>
+            <h3>Microphone Access Required</h3>
+            <p id="errorMessage">Please allow microphone access to record audio. Make sure you are using HTTPS.</p>
+            <button class="modal-btn" onclick="closeErrorModal()">OK</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
